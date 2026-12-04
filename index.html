@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d5e">
+<title>Terrain SRT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="barre">
+  <button id="btn-retour" class="icone" aria-label="Accueil" hidden>‹</button>
+  <div id="titre" class="titre">Terrain SRT</div>
+  <button id="btn-sync" class="sync" aria-label="Synchroniser">…</button>
+  <button id="btn-reglages" class="icone" aria-label="Réglages">⚙</button>
+</header>
+
+<main>
+  <!-- Accueil : choix de la planche -->
+  <section id="ecran-accueil" class="ecran">
+    <label class="etiquette" for="saisie-planche">Planche</label>
+    <div class="ligne-saisie">
+      <input id="saisie-planche" list="liste-planches" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A, C1, CAYD…">
+      <button id="btn-commencer" class="gros primaire">Commencer</button>
+    </div>
+    <datalist id="liste-planches"></datalist>
+    <div id="raccourcis-planches" class="grille-planches"></div>
+    <h2>Aujourd'hui</h2>
+    <div id="resume-jour" class="liste"></div>
+  </section>
+
+  <!-- Planche et point en cours -->
+  <section id="ecran-planche" class="ecran" hidden>
+    <div class="entete-point">
+      <div>
+        <div class="petit">Planche</div>
+        <div id="nom-planche" class="grand"></div>
+      </div>
+      <button id="btn-numero" class="bloc-numero" aria-label="Changer le numéro du point">
+        <div class="petit">Point</div>
+        <div id="num-point" class="grand"></div>
+      </button>
+    </div>
+    <label class="ligne">Emplacement (m)
+      <input id="emplacement" inputmode="decimal" placeholder="facultatif">
+    </label>
+
+    <div class="actions">
+      <button id="btn-photo" class="gros photo">📷 Photo</button>
+      <button id="btn-mesure" class="gros mesure">＋ Mesure SRT</button>
+    </div>
+
+    <div id="contenu-point"></div>
+
+    <button id="btn-point-suivant" class="gros secondaire pleine">Point suivant ›</button>
+
+    <h3>Points de la planche aujourd'hui</h3>
+    <div id="liste-points" class="liste"></div>
+
+    <div class="bas-ecran">
+      <button id="btn-changer-planche" class="lien">Changer de planche</button>
+      <button id="btn-supprimer-point" class="lien danger">Supprimer ce point</button>
+    </div>
+  </section>
+</main>
+
+<!-- Appareil photo -->
+<div id="camera" class="camera" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <div id="eclair" class="eclair"></div>
+  <div class="niveau"><div class="cible"></div><div id="bulle" class="bulle"></div></div>
+  <div class="haut-camera">
+    <div id="info-inclinaison" class="pastille">— °</div>
+    <div id="rappel-piece" class="pastille">Pièce dans le champ</div>
+    <div id="compteur-photos" class="pastille"></div>
+  </div>
+  <div class="commandes-camera">
+    <button id="btn-flash" class="rond">⚡ non</button>
+    <button id="btn-declencher" class="declencheur" aria-label="Prendre la photo"></button>
+    <button id="btn-fermer-camera" class="rond">Terminé</button>
+  </div>
+  <button id="btn-appareil-natif" class="lien-camera">Utiliser l'appareil photo du téléphone</button>
+  <input id="entree-fichier" type="file" accept="image/*" capture="environment" hidden>
+</div>
+
+<!-- Saisie d'une mesure SRT -->
+<dialog id="dlg-mesure">
+  <form method="dialog" id="form-mesure">
+    <h2 id="titre-mesure">Mesure SRT</h2>
+    <p class="petit">3 à 5 valeurs, dans l'ordre des lâchers.</p>
+    <div class="valeurs">
+      <input id="v1" inputmode="decimal" aria-label="Valeur 1" placeholder="1">
+      <input id="v2" inputmode="decimal" aria-label="Valeur 2" placeholder="2">
+      <input id="v3" inputmode="decimal" aria-label="Valeur 3" placeholder="3">
+      <input id="v4" inputmode="decimal" aria-label="Valeur 4" placeholder="4">
+      <input id="v5" inputmode="decimal" aria-label="Valeur 5" placeholder="5">
+    </div>
+    <label class="ligne">T surface (°C)
+      <input id="t-surface" inputmode="decimal" placeholder="facultatif">
+    </label>
+    <label class="ligne">Remarque
+      <input id="remarque-mesure" placeholder="facultatif">
+    </label>
+    <div id="avertissement-mesure" class="avertissement" hidden></div>
+    <div class="boutons-dialogue">
+      <button type="button" id="btn-supprimer-mesure" class="lien danger" hidden>Supprimer</button>
+      <button type="button" id="btn-annuler-mesure" class="secondaire">Annuler</button>
+      <button type="button" id="btn-enregistrer-mesure" class="primaire">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Visionneuse de photo -->
+<dialog id="dlg-photo" class="dlg-photo">
+  <img id="img-photo" alt="">
+  <div id="meta-photo" class="petit"></div>
+  <div class="boutons-dialogue">
+    <button type="button" id="btn-supprimer-photo" class="lien danger">Supprimer la photo</button>
+    <button type="button" id="btn-fermer-photo" class="primaire">Fermer</button>
+  </div>
+</dialog>
+
+<!-- Réglages -->
+<dialog id="dlg-reglages">
+  <h2>Réglages</h2>
+  <label class="ligne">Diamètre de la pièce (mm)
+    <input id="r-piece" inputmode="decimal">
+  </label>
+  <label class="ligne">Opérateur
+    <input id="r-operateur" placeholder="facultatif">
+  </label>
+  <label class="ligne">Pendule (n° ou nom)
+    <input id="r-pendule" placeholder="facultatif">
+  </label>
+
+  <h3>Google Drive</h3>
+  <div id="etat-drive" class="petit"></div>
+  <div class="pile">
+    <button type="button" id="btn-connecter" class="secondaire">Se connecter à Google</button>
+    <button type="button" id="btn-choisir-dossier" class="secondaire">Choisir mon dossier Drive</button>
+    <button type="button" id="btn-creer-dossier" class="secondaire">Créer le dossier « Terrain_SRT »</button>
+    <button type="button" id="btn-sync-maintenant" class="primaire">Envoyer maintenant</button>
+  </div>
+
+  <h3>Données sur ce téléphone</h3>
+  <div id="etat-stockage" class="petit"></div>
+  <div class="pile">
+    <button type="button" id="btn-export-csv" class="secondaire">Télécharger le CSV de toutes les mesures</button>
+    <button type="button" id="btn-liberer" class="secondaire">Libérer l'espace (photos déjà sur Drive)</button>
+  </div>
+
+  <p class="petit" id="version"></p>
+  <div class="boutons-dialogue">
+    <button type="button" id="btn-fermer-reglages" class="primaire">Fermer</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
