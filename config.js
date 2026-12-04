@@ -1,8 +1,8 @@
-// Configuration Google, à remplir une fois (voir GUIDE_INSTALLATION.md).
+// Configuration Google du projet Cloud « terrain-srt » (voir docs/GUIDE_APP_TERRAIN.md).
 // Ces identifiants ne sont pas secrets : ils sont visibles par tout navigateur qui charge la page.
-// La clé API doit être restreinte au domaine de l'application dans Google Cloud.
+// La clé API est restreinte au site https://bilel1989jebali.github.io/* et à la seule API Google Picker.
 window.CONFIG_TERRAIN = {
-  CLIENT_ID: "",   // ID client OAuth « Application Web », se termine par .apps.googleusercontent.com
-  API_KEY: "",     // clé API, sert seulement au sélecteur de dossier Google Picker (facultatif)
-  APP_ID: "",      // numéro du projet Google Cloud, pour Google Picker (facultatif)
+  CLIENT_ID: "865022571-o8ipgvvhisgnupersahfafa73achf7sh.apps.googleusercontent.com",
+  API_KEY: "AIzaSyAsZlqN6IVobmPJniTQtjOFTSWN5HEn9co",
+  APP_ID: "865022571",
 };

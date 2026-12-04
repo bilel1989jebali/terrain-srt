@@ -1,5 +1,5 @@
 // Service worker : l'application s'ouvre sans réseau. Changer VERSION à chaque mise en ligne.
-const VERSION = "terrain-srt-0.1.0";
+const VERSION = "terrain-srt-0.1.1";
 const FICHIERS = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png"];
 
 self.addEventListener("install", (e) => {

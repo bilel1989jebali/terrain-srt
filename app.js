@@ -2,7 +2,7 @@
 // Hors ligne d'abord : tout est enregistré sur le téléphone (IndexedDB), puis envoyé vers Google Drive.
 // Rien n'est effacé du téléphone tant que Drive n'a pas confirmé la taille du fichier reçu.
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CFG = window.CONFIG_TERRAIN || {};
 const PLANCHES = ["A", "C1", "CAYD", "E1", "E2", "E3", "F", "L1", "L2", "M1", "M2", "M3", "P0", "P1", "P2", "R1", "S1", "S2"];
 const DRIVE = "https://www.googleapis.com/drive/v3/files";
